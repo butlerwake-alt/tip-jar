@@ -20,24 +20,64 @@
 <meta name="twitter:image" content="https://butlerwake-alt.github.io/tip-jar/og.png"/>
 <style>
   body { margin:0; min-height:100vh; background:#0b1020; color:#e8eefc; font-family:system-ui,sans-serif;
-         display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:20px; box-sizing:border-box; text-align:center; }
+         display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:16px; padding:28px 20px 40px; box-sizing:border-box; text-align:center; }
   h1 { margin:0; font-size:clamp(2.5rem,12vw,5rem); }
-  img { width:min(85vw,420px); height:auto; background:#fff; padding:12px; border-radius:14px; box-sizing:border-box; image-rendering:pixelated; }
+  img.qr { width:min(85vw,420px); height:auto; background:#fff; padding:12px; border-radius:14px; box-sizing:border-box; image-rendering:pixelated; }
   code { font-size:.8rem; color:#9db0d8; word-break:break-all; max-width:420px; }
   button { background:#2a3a66; color:#e8eefc; border:0; border-radius:999px; padding:8px 16px; font:inherit; cursor:pointer; }
   .s { margin:0; font-size:.85rem; color:#9db0d8; } .s a { color:#f7c948; }
+  .hall { width:min(100%,640px); margin-top:12px; }
+  .hall h2 { font-size:1.15rem; margin:0 0 12px; color:#e8eefc; font-weight:650; }
+  .strip { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
+  .card { flex:1 1 160px; max-width:200px; background:#121a33; border:1px solid #2a3a66; border-radius:14px; overflow:hidden; text-align:center; color:inherit; text-decoration:none; }
+  .card img { display:block; width:100%; aspect-ratio:1; object-fit:cover; background:#f0e4c8; }
+  .card .name { margin:10px 10px 0; font-size:.95rem; font-weight:650; color:#e8eefc; }
+  .card .handle { margin:3px 10px 0; font-size:.75rem; color:#9db0d8; }
+  .card .ep { margin:8px 10px 12px; font-size:.75rem; color:#f7c948; line-height:1.35; }
+  .card.empty { display:flex; flex-direction:column; border:1.5px dashed #f7c948; background:#10182c; }
+  .card.empty:hover, .card.empty:focus-visible { background:#182244; outline:2px solid #f7c948; outline-offset:2px; }
+  .card.empty .slot { width:100%; aspect-ratio:1; display:flex; align-items:center; justify-content:center; background:#0e1630; }
+  .card.empty .slot svg { width:70%; height:70%; }
+  .hall-line { margin:14px 8px 0; font-size:.85rem; color:#9db0d8; line-height:1.45; }
+  @media (max-width:520px) {
+    .strip { flex-wrap:nowrap; }
+    .card { flex:1 1 0; max-width:none; min-width:0; }
+  }
 </style>
 </head>
 <body>
   <h1>Dump here</h1>
-  <img src="btc_tip_qr.png" alt="Bitcoin QR for bc1qtxjpah5ntpq6fk92yukysc32zjewlz9q0sr4nv"/>
+  <img class="qr" src="btc_tip_qr.png" alt="Bitcoin QR for bc1qtxjpah5ntpq6fk92yukysc32zjewlz9q0sr4nv"/>
   <code id="a">bc1qtxjpah5ntpq6fk92yukysc32zjewlz9q0sr4nv</code>
   <button id="c">Copy address</button>
   <p class="s">⚡ or zap <a href="lightning:butlerwake@strike.me">butlerwake@strike.me</a></p>
-  <section class="s" style="max-width:420px;margin-top:8px">
-    <h2 style="font-size:1rem;margin:0 0 4px;color:#e8eefc">Hall of Legends</h2>
-    <p class="s">No legends yet. Tip any amount and you'll be drawn into the next Ducks &amp; Sats episode as a character (your choice of nickname, or stay anonymous).</p>
-    <p class="s">Mission: the duck is saving for a premium crockpot. Progress: 0 sats.</p>
+  <section class="hall" aria-labelledby="hall-title">
+    <h2 id="hall-title">Hall of Legends</h2>
+    <div class="strip">
+      <article class="card">
+        <a href="art/ducks-sats-11.jpg"><img src="art/hall-legend-1.png" alt="Legend #1, a hooded frog with a lightning bolt, from Ducks &amp; Sats Ep. 11, The Duck Index"/></a>
+        <p class="name">Legend #1</p>
+        <p class="handle">Anonymous</p>
+        <p class="ep">Drawn into Ep. 11<br/>The Duck Index</p>
+      </article>
+      <article class="card">
+        <a href="art/ducks-sats-16.jpg"><img src="art/hall-putroe-punk.png" alt="Putroe Punk, a frog with a pink mohawk, from Ducks &amp; Sats Ep. 16, The 20-Year Lid"/></a>
+        <p class="name">Putroe Punk</p>
+        <p class="ep">Drawn into Ep. 16<br/>The 20-Year Lid</p>
+      </article>
+      <a class="card empty" href="lightning:butlerwake@strike.me">
+        <div class="slot" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <ellipse cx="60" cy="86" rx="36" ry="12" fill="none" stroke="#3d8f63" stroke-width="2"/>
+            <circle cx="60" cy="52" r="28" fill="none" stroke="#f7c948" stroke-width="2" stroke-dasharray="4 5"/>
+            <text x="60" y="64" text-anchor="middle" font-size="28" fill="#f7c948" font-family="system-ui,sans-serif">?</text>
+          </svg>
+        </div>
+        <p class="name">Your frog here</p>
+        <p class="ep">Zap an episode to be drawn in</p>
+      </a>
+    </div>
+    <p class="hall-line">Zap an episode and you're drawn into the story. Biggest zap each episode becomes a Legend.</p>
   </section>
 <script>
   document.getElementById('c').onclick = function () {
