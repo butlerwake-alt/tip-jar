@@ -39,6 +39,13 @@
   .card.empty .slot { width:100%; aspect-ratio:1; display:flex; align-items:center; justify-content:center; background:#0e1630; }
   .card.empty .slot svg { width:70%; height:70%; }
   .hall-line { margin:14px 8px 0; font-size:.85rem; color:#9db0d8; line-height:1.45; }
+  .how { width:min(100%,520px); margin-top:8px; background:#121a33; border:1px solid #2a3a66; border-radius:14px; padding:16px 18px 14px; box-sizing:border-box; text-align:left; }
+  .how h2 { font-size:1.15rem; margin:0 0 10px; color:#e8eefc; font-weight:650; text-align:center; }
+  .how ul { margin:0; padding-left:20px; }
+  .how li { margin:0 0 8px; font-size:.9rem; color:#c9d5f0; line-height:1.45; }
+  .how li b { color:#f7c948; font-weight:650; }
+  .how-link { margin:10px 0 0; font-size:.85rem; text-align:center; }
+  .how-link a { color:#f7c948; }
   @media (max-width:520px) {
     .strip { flex-wrap:nowrap; }
     .card { flex:1 1 0; max-width:none; min-width:0; }
@@ -51,6 +58,15 @@
   <code id="a">bc1qtxjpah5ntpq6fk92yukysc32zjewlz9q0sr4nv</code>
   <button id="c">Copy address</button>
   <p class="s">⚡ or zap <a href="lightning:butlerwake@strike.me">butlerwake@strike.me</a></p>
+  <section class="how" aria-labelledby="how-title">
+    <h2 id="how-title">New here? How it works</h2>
+    <ul>
+      <li><b>Vote:</b> every Ducks &amp; Sats episode ends with A or B. Reply A or B on the episode post on Nostr to vote, no wallet needed.</li>
+      <li><b>Get drawn in:</b> the biggest zap each episode gets drawn into the story, and joins the Hall of Legends below.</li>
+      <li><b>Spot the hidden thing:</b> each drawing hides a hint for the next episode. The first correct spotter gets drawn in.</li>
+    </ul>
+    <p class="how-link">🦆 <a href="https://njump.me/nevent1qqs9ke08p476ftwrt7km244shf864num3s92h48ncfm8ytn32t75wugpp4mhxue69uhkummn9ekx7mqpzemhxue69uhhyetvv9ujuurjd9kkzmpwdejhgqg0waehxw309ahx7um5wghx6mmdqyf8wumn8ghj7mmxve3ksctfdch8qatzqy28wumn8ghj7un9d3shjtnyv9kh2uewd9hsygqj5ehj30qsfpjqpw9nz6mdnh54a2wuvh7fynnzr8r6mqv2k7yfqg6xt6jz">Read the pinned “Start here” note on Nostr</a></p>
+  </section>
   <section class="hall" aria-labelledby="hall-title">
     <h2 id="hall-title">Hall of Legends</h2>
     <div class="strip">
