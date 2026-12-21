@@ -55,6 +55,15 @@
   .comm li b { color:#f7c948; font-weight:650; }
   .comm a { color:#f7c948; }
   .comm-fine { margin:10px 0 0; font-size:.8rem; color:#9db0d8; line-height:1.45; text-align:center; }
+  .fanpond { width:min(100%,640px); margin-top:12px; }
+  .fanpond h2 { font-size:1.15rem; margin:0 0 6px; color:#e8eefc; font-weight:650; }
+  .fanpond-lead { margin:0 0 12px; font-size:.85rem; color:#9db0d8; line-height:1.45; }
+  .fan-strip { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
+  .fan-card { flex:1 1 220px; max-width:300px; }
+  .fan-card img { aspect-ratio:4/3; }
+  .fan-card a { color:inherit; text-decoration:none; }
+  .fan-card .name a { color:#f7c948; }
+  .fan-card .ep a { color:#f7c948; }
   @media (max-width:520px) {
     .strip { flex-wrap:nowrap; }
     .card { flex:1 1 0; max-width:none; min-width:0; }
@@ -114,6 +123,31 @@
       </a>
     </div>
     <p class="hall-line">Zap an episode and you're drawn into the story. Biggest zap each episode becomes a Legend.</p>
+  </section>
+  <section class="fanpond" aria-labelledby="fanpond-title">
+    <h2 id="fanpond-title">🌙 Fan Pond</h2>
+    <p class="fanpond-lead">Fan-made Ducks &amp; Sats art and episodes, with love and credit to the fans who made them.</p>
+    <div class="fan-strip">
+      <!-- Add new fan entries by copying this <article> and swapping the image, names and links. -->
+      <article class="card fan-card">
+        <a href="https://njump.me/2e36fe07f2c944cbd6bfd6ea892392ed150c4088dd1d478461112d90b95ad8d8" target="_blank" rel="noopener"><img src="art/fan-moonsugar-campfire.jpg" width="640" height="480" loading="lazy" decoding="async" alt="MoonSugar's fan art: five white pond ducks floating on a misty pond at night, each with a glowing golden heart, beside a campfire and fireflies"/></a>
+        <p class="name">Five pond ducks on campfire night</p>
+        <p class="handle">by <a href="https://njump.me/npub1qg2wfxfutpurjw5hj6saa74dldeugsfrvqgxrnftltf644eesxfsktlw08" target="_blank" rel="noopener">MoonSugar 🌙</a> on Nostr</p>
+        <p class="ep"><a href="https://njump.me/2e36fe07f2c944cbd6bfd6ea892392ed150c4088dd1d478461112d90b95ad8d8" target="_blank" rel="noopener">See MoonSugar's episode on Nostr →</a></p>
+      </article>
+      <a class="card empty fan-card" href="https://njump.me/npub1z2nx729uzpyxgq9ckvttdkw7jh4fm3jleyjwvgvu0tvp32mc3ypq7460f3" target="_blank" rel="noopener">
+        <div class="slot" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <ellipse cx="60" cy="86" rx="36" ry="12" fill="none" stroke="#3d8f63" stroke-width="2"/>
+            <circle cx="60" cy="52" r="28" fill="none" stroke="#f7c948" stroke-width="2" stroke-dasharray="4 5"/>
+            <text x="60" y="64" text-anchor="middle" font-size="28" fill="#f7c948" font-family="system-ui,sans-serif">?</text>
+          </svg>
+        </div>
+        <p class="name">Your fan art here</p>
+        <p class="ep">Share it on Nostr</p>
+      </a>
+    </div>
+    <p class="hall-line">Fan art and fan-made Ducks &amp; Sats episodes are always welcome. Credit the project, link back to this tip jar, and share it with us on Nostr to be featured here. 🦆</p>
   </section>
 <script>
   document.getElementById('c').onclick = function () {
